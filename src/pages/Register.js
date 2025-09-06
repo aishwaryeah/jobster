@@ -5,6 +5,7 @@ import FormRow from '../components/FormRow';
 import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 import { loginUser, registerUser } from '../features-user/userSlice';
+import { useNavigate } from 'react-router-dom';
 
 const initialState = {
   name: '',
@@ -17,6 +18,16 @@ const Register = () => {
   const [values, setValues] = useState(initialState);
   const dispatch = useDispatch();
   const { isLoading, user } = useSelector((store) => store.user);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user) {
+      setTimeout(() => {
+        navigate('/');
+      }, 3000);
+    }
+  }, [user, navigate]);
+
 
   const toggleMember = () => {
     setValues({ ...values, isMember: !values.isMember });
@@ -59,7 +70,7 @@ const Register = () => {
         <FormRow type='email' name='email' value={values.email} handleChange={handleChange} />
         {/* password field */}
         <FormRow type='password' name='password' value={values.password} handleChange={handleChange} />
-        <button type='submit' className='btn btn-block'>submit</button>
+        <button type='submit' className='btn btn-block' disabled={isLoading}>{isLoading ? 'loading...' : 'submit'}</button>
         <p>
           {values.isMember ? 'Not a member yet?' : 'Already a member?'}
 
